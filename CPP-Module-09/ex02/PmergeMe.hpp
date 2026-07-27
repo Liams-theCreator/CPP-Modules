@@ -12,7 +12,7 @@ class PmergeMe
 		std::vector<int> vec;
 		std::deque<int>  deq;
 
-		void parse(int argc, char **argv);
+		void parse(int ac, char **av);
 		void sortVector();
 		void sortDeque();
 
@@ -22,7 +22,7 @@ class PmergeMe
 		PmergeMe &operator=(const PmergeMe &other);
 		~PmergeMe();
 
-		void run(int argc, char **argv);
+		void run(int ac, char **av);
 };
 
 #endif
