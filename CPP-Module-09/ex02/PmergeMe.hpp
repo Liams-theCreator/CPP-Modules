@@ -5,6 +5,13 @@
 #include <deque>
 #include <string>
 #include <iostream>
+#include <sstream>
+#include <stdexcept>
+#include <climits>
+#include <algorithm>
+#include <utility>
+#include <cstddef>
+#include <sys/time.h>
 
 class PmergeMe
 {
