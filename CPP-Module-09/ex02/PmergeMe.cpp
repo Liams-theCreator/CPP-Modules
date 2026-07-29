@@ -83,6 +83,7 @@ static std::vector<size_t> generateSeq(size_t n)
         size_t Start = Curr;
         if (Start > n)
             Start = n;
+		
         for (size_t i = Start; i > Prev; --i)
             order.push_back(i - 1);
 
@@ -104,6 +105,7 @@ static void mergeInsertVector(std::vector<int> &input)
 		hasLeftover = true;
 		leftover = input.back();
 	}
+
 	std::vector<std::pair<int, int> > pairs = makePairs(input);
 	std::vector<int> winners = getWinners(pairs);
 
@@ -114,8 +116,7 @@ static void mergeInsertVector(std::vector<int> &input)
 
     mainChain.insert(mainChain.begin(), pendChain[0]);
     std::vector<size_t> order = generateSeq(pendChain.size());
-
-    for (size_t i = 0; i < order.size(); ++i)
+    for (size_t i = 0; i < order.size(); i++)
     {
         size_t idx = order[i];
         int value = pendChain[idx];
