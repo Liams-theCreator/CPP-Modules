@@ -7,7 +7,6 @@ int main(int argc, char **argv)
 		std::cerr << "Error" << std::endl;
 		return 1;
 	}
-
 	try
 	{
 		PmergeMe sorter;

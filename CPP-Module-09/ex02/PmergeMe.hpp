@@ -22,7 +22,6 @@ class PmergeMe
 		void parse(int ac, char **av);
 		void sortVector();
 		void sortDeque();
-
 	public:
 		PmergeMe();
 		PmergeMe(const PmergeMe &other);

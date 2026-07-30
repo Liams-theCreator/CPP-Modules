@@ -7,11 +7,10 @@ int main(int argc, char **argv)
 		std::cerr << "Error" << std::endl;
 		return 1;
 	}
-
 	try
 	{
-		RPN rpn;
-		std::cout << rpn.evaluate(argv[1]) << std::endl;
+		RPN calc;
+		std::cout << calc.evaluate(argv[1]) << std::endl;
 	}
 	catch (std::exception &e)
 	{
