@@ -35,10 +35,14 @@ Brain::~Brain()
 
 const std::string &Brain::getIdea(int index) const 
 {
+    if (index < 0 || index >= 100)
+        throw std::out_of_range("Brain: idea index out of range");
     return ideas[index];
 }
 
 void Brain::setIdea(int index, const std::string &idea) 
 {
+    if (index < 0 || index >= 100)
+        throw std::out_of_range("Brain: idea index out of range");
     ideas[index] = idea;
 }

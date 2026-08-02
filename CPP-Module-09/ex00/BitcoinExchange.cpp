@@ -51,12 +51,17 @@ static bool isDataLine(const std::string &line)
 	return validDate(trim(line.substr(0, bar)));
 }
 
-static double rateFor(const std::map<std::string, double> &data, const std::string &date)
+static bool rateFor(const std::map<std::string, double> &data, const std::string &date, double &rate)
 {
 	std::map<std::string, double>::const_iterator it = data.lower_bound(date);
-	if ((it == data.end() || it->first != date) && it != data.begin())
+	if (it == data.end() || it->first != date)
+	{
+		if (it == data.begin())
+			return false;
 		--it;
-	return it->second;
+	}
+	rate = it->second;
+	return true;
 }
 
 bool BitcoinExchange::GetDB(const std::string &path)
@@ -113,6 +118,12 @@ void BitcoinExchange::ProcessDB(const std::string &path) const
 		else if (value > 1000)
 			std::cout << "Error: too large a number." << std::endl;
 		else
-			std::cout << date << " => " << value << " = " << value * rateFor(data, date) << std::endl;
+		{
+			double rate;
+			if (!rateFor(data, date, rate))
+				std::cout << "Error: no exchange rate available for " << date << std::endl;
+			else
+				std::cout << date << " => " << value << " = " << value * rate << std::endl;
+		}
 	}
 }
