@@ -125,12 +125,8 @@ void ScalarConverter::converter(const std::string &param)
     }
     if (type == CHAR)
         val = static_cast<double>(param[0]);
-    else if (type == INT)
-        val = static_cast<double>(std::atoi(param.c_str()));
-    else if (type == FLOAT)
-        val = static_cast<double>(std::atof(param.c_str()));
-    else if (type == DOUBLE)
-        val = std::atof(param.c_str());
+    else
+        val = std::strtod(param.c_str(), NULL);
 
     printChar(val);
     printInt(val);

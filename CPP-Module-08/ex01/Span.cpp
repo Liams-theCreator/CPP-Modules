@@ -33,14 +33,14 @@ unsigned int Span::shortestSpan() const
 	std::vector<int> sorted(data);
 	std::sort(sorted.begin(), sorted.end());
 
-	unsigned int shortest = sorted[1] - sorted[0];
+	long shortest = static_cast<long>(sorted[1]) - static_cast<long>(sorted[0]);
 	for (size_t i = 2; i < sorted.size(); ++i)
 	{
-		unsigned int gap = sorted[i] - sorted[i - 1];
+		long gap = static_cast<long>(sorted[i]) - static_cast<long>(sorted[i - 1]);
 		if (gap < shortest)
 			shortest = gap;
 	}
-	return shortest;
+	return static_cast<unsigned int>(shortest);
 }
 
 unsigned int Span::longestSpan() const
@@ -50,7 +50,7 @@ unsigned int Span::longestSpan() const
 
 	int lo = *std::min_element(data.begin(), data.end());
 	int hi = *std::max_element(data.begin(), data.end());
-	return hi - lo;
+	return static_cast<unsigned int>(static_cast<long>(hi) - static_cast<long>(lo));
 }
 
 const char *Span::FullException::what() const throw()
