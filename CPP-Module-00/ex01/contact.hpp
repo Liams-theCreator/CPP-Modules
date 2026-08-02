@@ -11,6 +11,8 @@ class Contact
         std::string NickName;
         std::string PhoneNumber;
         std::string DarkestSecret;
+
+        static bool set_field(std::string &field, std::string value);
     public:
         bool set_FirstName(std::string FirstName);
         std::string get_FirstName();

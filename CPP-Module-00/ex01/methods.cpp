@@ -1,60 +1,31 @@
 #include "phonebook.hpp"
 #include "contact.hpp"
 
-void Phonebook::add_in()
+static bool ask_field(const std::string &prompt, Contact &contact, bool (Contact::*setter)(std::string))
 {
     std::string input;
+
+    while (1)
+    {
+        std::cout << prompt;
+        if (!std::getline(std::cin, input))
+            return false;
+        if ((contact.*setter)(input))
+            return true;
+        std::cout << "Field cannot be empty !" << '\n';
+    }
+}
+
+void Phonebook::add_in()
+{
     if (idx == 8)
         idx = 0;
-    while (1)
-    {
-        std::cout << "Enter First Name: ";
-        if (!std::getline(std::cin, input))
-            return;
-        if (contacts[idx].set_FirstName(input))
-            break;
-        std::cout << "Field cannot be empty !" << '\n';
-    }
-    
-    while (1)
-    {
-        std::cout << "Enter Last Name: ";
-        if (!std::getline(std::cin, input))
-            return;
-        if (contacts[idx].set_LastName(input))
-            break;
-        std::cout << "Field cannot be empty !" << '\n';
-    }
-    
-    while (1)
-    {
-        std::cout << "Enter Nickname: ";
-        if (!std::getline(std::cin, input))
-            return;
-        if (contacts[idx].set_NickName(input))
-            break;
-        std::cout << "Field cannot be empty !" << '\n';
-    }
-    
-    while (1)
-    {
-        std::cout << "Enter Phone Number: ";
-        if (!std::getline(std::cin, input))
-            return;
-        if (contacts[idx].set_PhoneNumber(input))
-            break;
-        std::cout << "Field cannot be empty !" << '\n';
-    }
-    
-    while (1)
-    {
-        std::cout << "Enter Darkest Secret: ";
-        if (!std::getline(std::cin, input))
-            return;
-        if (contacts[idx].set_DarkestSecret(input))
-            break;
-        std::cout << "Fields cannot be empty !" << '\n';
-    }
+    if (!ask_field("Enter First Name: ", contacts[idx], &Contact::set_FirstName)
+        || !ask_field("Enter Last Name: ", contacts[idx], &Contact::set_LastName)
+        || !ask_field("Enter Nickname: ", contacts[idx], &Contact::set_NickName)
+        || !ask_field("Enter Phone Number: ", contacts[idx], &Contact::set_PhoneNumber)
+        || !ask_field("Enter Darkest Secret: ", contacts[idx], &Contact::set_DarkestSecret))
+        return;
     idx++;
     if (counter < 8)
         counter++;
