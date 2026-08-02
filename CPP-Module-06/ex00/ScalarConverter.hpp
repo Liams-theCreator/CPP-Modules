@@ -6,6 +6,7 @@
 #include <cctype>
 #include <limits>
 #include <cstdlib>
+#include <cerrno>
 #include <cmath>
 
 enum Type {

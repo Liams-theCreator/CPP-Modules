@@ -1,11 +1,11 @@
 #include "Form.hpp"
 #include "Bureaucrat.hpp"
 
-Form::Form(): _gradeSign(1), _gradeExec(1) {}
+Form::Form(): _sign(false), _gradeSign(1), _gradeExec(1) {}
 
 Form::Form(const Form &o): _name(o._name), _sign(o._sign),  _gradeSign(o._gradeSign), _gradeExec(o._gradeExec) {}
 
-Form::Form(const std::string name, int gradeSign, int gradeExec): _name(name), _gradeSign(gradeSign), _gradeExec(gradeExec)
+Form::Form(const std::string name, int gradeSign, int gradeExec): _name(name), _sign(false), _gradeSign(gradeSign), _gradeExec(gradeExec)
 {
     if (_gradeSign < 1 || _gradeExec < 1)
         throw GradeTooHighException();

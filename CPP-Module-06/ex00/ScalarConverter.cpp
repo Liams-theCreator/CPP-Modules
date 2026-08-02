@@ -22,6 +22,8 @@ static Type getType(const std::string &param)
     size_t start = 0;
     size_t i;
 
+    if (param.empty())
+        return INVALID;
     if (param == "nan" || param == "nanf" ||
         param == "+inf" || param == "-inf" ||
         param == "+inff" || param == "-inff")
@@ -33,15 +35,24 @@ static Type getType(const std::string &param)
     if (start == param.size())
         return INVALID;
 
+    size_t digits = 0;
     for (i = start; i < param.size(); i++)
     {
         if (param[i] == '.')
+        {
+            if (hasDot)
+                return INVALID;
             hasDot = true;
+        }
         else if (param[i] == 'f' && i == param.size() - 1)
             hasF = true;
         else if (!std::isdigit(param[i]))
             return INVALID;
+        else
+            digits++;
     }
+    if (digits == 0)
+        return INVALID;
     if (hasDot && hasF)
         return FLOAT;
     if (hasDot && !hasF)
@@ -50,6 +61,14 @@ static Type getType(const std::string &param)
         return INT;
 
     return INVALID;
+}
+
+static void printImpossible()
+{
+    std::cout << "char: impossible" << std::endl;
+    std::cout << "int: impossible" << std::endl;
+    std::cout << "float: impossible" << std::endl;
+    std::cout << "double: impossible" << std::endl;
 }
 
 static void printChar(double val)
@@ -96,10 +115,7 @@ void ScalarConverter::converter(const std::string &param)
 
     if (type == INVALID)
     {
-        std::cout << "char: impossible" << std::endl;
-        std::cout << "int: impossible" << std::endl;
-        std::cout << "float: impossible" << std::endl;
-        std::cout << "double: impossible" << std::endl;
+        printImpossible();
         return ;
     }
     if (type == PSEUDO)
@@ -125,12 +141,20 @@ void ScalarConverter::converter(const std::string &param)
     }
     if (type == CHAR)
         val = static_cast<double>(param[0]);
-    else if (type == INT)
-        val = static_cast<double>(std::atoi(param.c_str()));
-    else if (type == FLOAT)
-        val = static_cast<double>(std::atof(param.c_str()));
-    else if (type == DOUBLE)
-        val = std::atof(param.c_str());
+    else
+    {
+        char *end = 0;
+
+        errno = 0;
+        val = std::strtod(param.c_str(), &end);
+        if (errno == ERANGE || (*end != '\0' && *end != 'f'))
+        {
+            printImpossible();
+            return ;
+        }
+        if (type == FLOAT)
+            val = static_cast<double>(static_cast<float>(val));
+    }
 
     printChar(val);
     printInt(val);

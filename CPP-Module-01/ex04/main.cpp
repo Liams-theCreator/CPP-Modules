@@ -23,44 +23,54 @@ int main(int argc, char **argv)
 {
     if (argc != 4)
     {
-        std::cout << "You must provide 3 arguments : filename & s1 & s2" << std::endl;
-        return -1;
+        std::cerr << "You must provide 3 arguments : filename & s1 & s2" << std::endl;
+        return 1;
     }
     std::string filename = argv[1];
     std::string s1 = argv[2];
     std::string s2 = argv[3];
     if (s1.empty())
     {
-        std::cout << "Argument cant be empty" << std::endl;
-        return -1;
+        std::cerr << "Argument cant be empty" << std::endl;
+        return 1;
     }
     std::ifstream file(filename.c_str());
     if (!file.is_open())
     {
-        std::cout << "Failed to open the file" << std::endl;
-        return -1;
+        std::cerr << "Failed to open the file" << std::endl;
+        return 1;
     }
     std::string newfilename = filename + ".replace";
     std::ofstream newfile(newfilename.c_str());
     if (!newfile.is_open())
     {
-        std::cout << "Failed to open the new file" << std::endl;
+        std::cerr << "Failed to open the new file" << std::endl;
         file.close();
-        return -1;
+        return 1;
     }
 
     std::string buffer;
     char c;
     while (file.get(c))
         buffer += c;
+    if (file.bad())
+    {
+        std::cerr << "Failed to read " << filename << std::endl;
+        return 1;
+    }
     if (buffer.empty())
     {
-        std::cout << filename << " is empty!" << std::endl;
-        return -1;
+        std::cerr << filename << " is empty!" << std::endl;
+        return 1;
     }
     std::string newcontent = search_and_replace(buffer, s1, s2);
     newfile << newcontent;
     file.close();
     newfile.close();
+    if (newfile.fail())
+    {
+        std::cerr << "Failed to write " << newfilename << std::endl;
+        return 1;
+    }
     return 0;
 }
