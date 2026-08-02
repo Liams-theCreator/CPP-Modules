@@ -51,25 +51,45 @@ std::string const & Character::getName() const
 
 void Character::equip(AMateria* m) 
 {
+    if (!m)
+    {
+        std::cerr << name << " cannot equip a null materia" << std::endl;
+        return;
+    }
     int i = 0;
     for ( ; i < 4; i++) 
     {
         if (!inventory[i]) 
         {
             inventory[i] = m;
-            break;
+            return;
         }
     }
+    std::cerr << name << " has a full inventory, dropping " << m->getType() << std::endl;
+    delete m;
 }
 
 void Character::unequip(int idx) 
 {
-    if (idx >= 0 && idx < 4)
-        inventory[idx] = NULL;
+    if (idx < 0 || idx >= 4)
+    {
+        std::cerr << "unequip: slot " << idx << " is out of range" << std::endl;
+        return;
+    }
+    inventory[idx] = NULL;
 }
 
 void Character::use(int idx, ICharacter& target) 
 {
-    if (idx >= 0 && idx < 4 && inventory[idx])
-        inventory[idx]->use(target);
+    if (idx < 0 || idx >= 4)
+    {
+        std::cerr << "use: slot " << idx << " is out of range" << std::endl;
+        return;
+    }
+    if (!inventory[idx])
+    {
+        std::cerr << "use: slot " << idx << " is empty" << std::endl;
+        return;
+    }
+    inventory[idx]->use(target);
 }

@@ -1,6 +1,7 @@
 #include "ShrubberyCreationForm.hpp"
 #include "Bureaucrat.hpp"
 #include <fstream>
+#include <stdexcept>
 
 ShrubberyCreationForm::ShrubberyCreationForm(): AForm("shrubbery creation", 145, 137) {}
 
@@ -41,4 +42,6 @@ file << "      |\n";
 file << "      |\n";
     
     file.close();
+    if (file.fail())
+        throw std::runtime_error("Could not write file " + filename);
 }

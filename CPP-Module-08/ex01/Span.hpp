@@ -6,6 +6,7 @@
 #include <iterator>
 #include <algorithm>
 #include <numeric>
+#include <stdexcept>
 
 class Span
 {
@@ -42,7 +43,11 @@ class Span
 template <typename it>
 void Span::addRange(it first, it last)
 {
-	if (data.size() + std::distance(first, last) > maxSize)
+	typename std::iterator_traits<it>::difference_type count = std::distance(first, last);
+
+	if (count < 0)
+		throw std::invalid_argument("Span: invalid range");
+	if (data.size() + static_cast<size_t>(count) > maxSize)
 		throw FullException();
 	data.insert(data.end(), first, last);
 }

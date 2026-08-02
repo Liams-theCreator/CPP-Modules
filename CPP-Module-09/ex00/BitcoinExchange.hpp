@@ -19,7 +19,7 @@ class BitcoinExchange
 		~BitcoinExchange();
 
 		bool GetDB(const std::string &path);
-		void ProcessDB(const std::string &path) const;
+		bool ProcessDB(const std::string &path) const;
 };
 
 #endif

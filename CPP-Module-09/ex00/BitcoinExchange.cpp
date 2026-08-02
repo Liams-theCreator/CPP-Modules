@@ -51,38 +51,70 @@ static bool isDataLine(const std::string &line)
 	return validDate(trim(line.substr(0, bar)));
 }
 
-static double rateFor(const std::map<std::string, double> &data, const std::string &date)
+static bool rateFor(const std::map<std::string, double> &data, const std::string &date, double &rate)
 {
 	std::map<std::string, double>::const_iterator it = data.lower_bound(date);
-	if ((it == data.end() || it->first != date) && it != data.begin())
+	if (it == data.end() || it->first != date)
+	{
+		if (it == data.begin())
+			return false;
 		--it;
-	return it->second;
+	}
+	rate = it->second;
+	return true;
 }
 
 bool BitcoinExchange::GetDB(const std::string &path)
 {
 	std::ifstream file(path.c_str());
 	if (!file.is_open())
+	{
+		std::cerr << "Error: could not open database " << path << "." << std::endl;
 		return false;
+	}
 
 	std::string line;
 	std::getline(file, line);
 	while (std::getline(file, line))
 	{
+		if (trim(line).empty())
+			continue;
+
 		std::string::size_type c = line.find(',');
+		std::string date = c == std::string::npos ? "" : trim(line.substr(0, c));
+		std::istringstream iss;
+		double rate;
+		char extra;
+
 		if (c != std::string::npos)
-			data[line.substr(0, c)] = std::atof(line.substr(c + 1).c_str());
+			iss.str(trim(line.substr(c + 1)));
+		if (c == std::string::npos || !validDate(date) || !(iss >> rate) || (iss >> extra))
+		{
+			std::cerr << "Error: malformed database line => " << line << std::endl;
+			return false;
+		}
+		data[date] = rate;
+	}
+	if (file.bad())
+	{
+		std::cerr << "Error: could not read database " << path << "." << std::endl;
+		return false;
+	}
+	if (data.empty())
+	{
+		std::cerr << "Error: database " << path << " holds no exchange rate." << std::endl;
+		return false;
 	}
 	return true;
 }
 
-void BitcoinExchange::ProcessDB(const std::string &path) const
+bool BitcoinExchange::ProcessDB(const std::string &path) const
 {
 	std::ifstream file(path.c_str());
 	if (!file.is_open())
 	{
 		std::cerr << "Error: could not open file." << std::endl;
-		return;
+		return false;
 	}
 	std::string line;
 	std::getline(file, line);
@@ -106,13 +138,23 @@ void BitcoinExchange::ProcessDB(const std::string &path) const
 			iss.str(trim(line.substr(bar + 1)));
 		}
 
+		double rate;
+
 		if (bar == std::string::npos || !validDate(date) || !(iss >> value) || (iss >> extra))
 			std::cout << "Error: bad input => " << line << std::endl;
 		else if (value < 0)
 			std::cout << "Error: not a positive number." << std::endl;
 		else if (value > 1000)
 			std::cout << "Error: too large a number." << std::endl;
+		else if (!rateFor(data, date, rate))
+			std::cout << "Error: no exchange rate known before " << date << "." << std::endl;
 		else
-			std::cout << date << " => " << value << " = " << value * rateFor(data, date) << std::endl;
+			std::cout << date << " => " << value << " = " << value * rate << std::endl;
 	}
+	if (file.bad())
+	{
+		std::cerr << "Error: could not read " << path << "." << std::endl;
+		return false;
+	}
+	return true;
 }

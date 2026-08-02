@@ -2,9 +2,11 @@
 
 int main(int argc, char **argv)
 {
-    if (argc == 2)
-        ScalarConverter::converter(argv[1]);
-    else
-        std::cout << "Enter at least one argument\n";
+    if (argc != 2)
+    {
+        std::cerr << "Usage: " << argv[0] << " <literal>" << std::endl;
+        return 1;
+    }
+    ScalarConverter::converter(argv[1]);
     return 0;
 }

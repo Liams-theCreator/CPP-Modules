@@ -5,7 +5,7 @@ AForm::AForm(): _sign(false), _gradeSign(1), _gradeExec(1) {}
 
 AForm::AForm(const AForm &o): _name(o._name), _sign(o._sign), _gradeSign(o._gradeSign), _gradeExec(o._gradeExec) {}
 
-AForm::AForm(const std::string name, int gradeSign, int gradeExec): _name(name), _gradeSign(gradeSign), _gradeExec(gradeExec)
+AForm::AForm(const std::string name, int gradeSign, int gradeExec): _name(name), _sign(false), _gradeSign(gradeSign), _gradeExec(gradeExec)
 {
     if (_gradeSign < 1 || _gradeExec < 1)
         throw GradeTooHighException();
@@ -30,6 +30,11 @@ const char* AForm::GradeTooHighException::what() const throw()
 const char* AForm::GradeTooLowException::what() const throw()
 {
     return "Grade too Low\n";
+}
+
+const char* AForm::FormNotSignedException::what() const throw()
+{
+    return "the form is not signed\n";
 }
 
 std::string AForm::getName() const
@@ -60,7 +65,7 @@ void AForm::beSigned(const Bureaucrat &obj)
 void AForm::execute(const Bureaucrat &executor) const
 {
     if (!_sign)
-        throw GradeTooLowException();
+        throw FormNotSignedException();
     if (executor.getGrade() > _gradeExec)
         throw GradeTooLowException();
 

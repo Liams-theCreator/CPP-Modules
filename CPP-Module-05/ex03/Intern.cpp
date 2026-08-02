@@ -34,6 +34,11 @@ static AForm* createPresidential(const std::string target)
     return new PresidentialPardonForm(target);
 }
 
+const char* Intern::FormNotFoundException::what() const throw()
+{
+    return "requested form does not exist";
+}
+
 AForm* Intern::makeForm(const std::string formName, const std::string target)
 {
     const std::string formNames[3] = {
@@ -56,6 +61,5 @@ AForm* Intern::makeForm(const std::string formName, const std::string target)
         }
     }
     
-    std::cout << "Error: form name \"" << formName << "\" does not exist" << std::endl;
-    return NULL;
+    throw FormNotFoundException();
 }

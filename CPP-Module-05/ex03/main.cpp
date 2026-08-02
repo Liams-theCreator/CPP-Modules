@@ -62,12 +62,16 @@ int main()
     std::cout << "\n=== Test 4: Intern tries to create invalid form ===" << std::endl;
     {
         Intern intern;
-        AForm* form = intern.makeForm("invalid form", "target");
-        
-        if (form)
+
+        try
+        {
+            AForm* form = intern.makeForm("invalid form", "target");
             delete form;
-        else
-            std::cout << "Form is NULL (as expected)" << std::endl;
+        }
+        catch (std::exception &e)
+        {
+            std::cout << "Intern refused: " << e.what() << std::endl;
+        }
     }
     
     std::cout << "\n=== Test 5: Multiple interns, multiple forms ===" << std::endl;

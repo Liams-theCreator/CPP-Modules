@@ -2,6 +2,7 @@
 #include "A.hpp"
 #include "B.hpp"
 #include "C.hpp"
+#include <typeinfo>
 
 Base* generate(void)
 {
@@ -23,6 +24,8 @@ void identify(Base* p)
         std::cout << "B" << std::endl;
     else if (dynamic_cast<C*>(p) != NULL)
         std::cout << "C" << std::endl;
+    else
+        std::cout << "unknown type" << std::endl;
 }
 
 void identify(Base& p)
@@ -32,21 +35,23 @@ void identify(Base& p)
         std::cout << "A" << std::endl;
         return ;
     }
-    catch (std::exception &e) {}
+    catch (std::bad_cast &) {}
 
     try {
         (void)dynamic_cast<B&>(p);
         std::cout << "B" << std::endl;
         return ;
     }
-    catch (std::exception &e) {}
+    catch (std::bad_cast &) {}
 
     try {
         (void)dynamic_cast<C&>(p);
         std::cout << "C" << std::endl;
         return ;
     }
-    catch (std::exception &e) {}
+    catch (std::bad_cast &) {}
+
+    std::cout << "unknown type" << std::endl;
 }
 
 int main()
